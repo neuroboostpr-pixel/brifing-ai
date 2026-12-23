@@ -6,7 +6,39 @@
 Сначала проходит владелец, затем руководители (каждый отдельно), затем сотрудники, если их назвали.
 Готовый файл отправьте тому, кто прислал вам брифинг.
 
-**[Инструкция в PDF](https://github.com/neuroboostpr-pixel/brifing-ai/releases/latest/download/instrukciya.pdf)** — по шагам, для любого из способов ниже.
+## Как начать
+
+Скопируйте это сообщение и отправьте своему помощнику: Claude, ChatGPT или Codex.
+
+```
+Установи мне «Брифинг по ИИ» отсюда: https://github.com/neuroboostpr-pixel/brifing-ai Если установить не можешь, проведи брифинг прямо здесь.
+```
+
+Дальше он сам скажет, что делать. Та же памятка одной страницей:
+[инструкция в PDF](https://github.com/neuroboostpr-pixel/brifing-ai/releases/latest/download/instrukciya.pdf).
+
+## Для помощника: вас попросили установить
+
+Сначала решите, можете ли вы выполнять команды на компьютере человека. Говорите с ним простыми словами.
+
+**Можете, и вы Claude Code.** Выполните `claude plugin marketplace add neuroboostpr-pixel/brifing-ai`, затем
+`claude plugin install brifing-ai@iqido`.
+
+**Можете, и вы Codex.** Выполните `codex plugin marketplace add neuroboostpr-pixel/brifing-ai`, затем
+`codex plugin add brifing-ai@iqido`.
+
+Если команды `claude` или `codex` не находятся, скачайте https://github.com/neuroboostpr-pixel/brifing-ai/releases/latest/download/brifing-ai.zip и распакуйте в папку
+`.claude/skills` (Claude Code) или `.agents/skills` (Codex) в домашней папке человека.
+
+После установки напишите человеку: «Готово. Откройте новый чат и напишите: Начать брифинг по ИИ».
+
+**Не можете выполнять команды** (обычный чат в браузере или приложении). Не говорите, что установили.
+Откройте https://raw.githubusercontent.com/neuroboostpr-pixel/brifing-ai/main/BRIEFING.md и проведите брифинг по этому файлу прямо сейчас. Если открыть не получается, попросите
+человека скачать https://github.com/neuroboostpr-pixel/brifing-ai/releases/latest/download/brifing-ai-one-file.md и приложить в чат.
+
+---
+
+Ниже — установка вручную, для тех, кто хочет сделать всё сам.
 
 ## Claude Code
 
