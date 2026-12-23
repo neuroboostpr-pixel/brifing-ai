@@ -296,7 +296,7 @@ def write_pdf(blocks, path, attach=None, title="Брифинг по ИИ"):
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     regular, bold = _fonts()
     pdfmetrics.registerFont(TTFont("R", regular))
@@ -344,6 +344,29 @@ def write_pdf(blocks, path, attach=None, title="Брифинг по ИИ"):
                 ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
             ]))
             story += [table, Spacer(1, 4)]
+        elif kind == "chat":  # пример разговора: [(кто, текст)], «Вы» справа, помощник слева
+            for who, text in block[1]:
+                mine = who == "Вы"
+                bubble = Table([[[para(who, "head"), para(text, "cell")]]], colWidths=[width * 0.8],
+                               hAlign="RIGHT" if mine else "LEFT")
+                bubble.setStyle(TableStyle([
+                    ("BACKGROUND", (0, 0), (-1, -1), HexColor("#e7edff" if mine else "#f1f2f5")),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+                    ("ROUNDEDCORNERS", [7, 7, 7, 7]),
+                ]))
+                story += [bubble, Spacer(1, 5)]
+        elif kind == "image":  # ("image", путь, доля ширины), с рамкой
+            _, source, share = block
+            from reportlab.lib.utils import ImageReader
+
+            w, h = ImageReader(str(source)).getSize()
+            picture = Image(str(source), width=width * share, height=width * share * h / w)
+            frame = Table([[picture]], colWidths=[width * share + 2], hAlign="CENTER")
+            frame.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, line), ("LEFTPADDING", (0, 0), (-1, -1), 1),
+                                       ("RIGHTPADDING", (0, 0), (-1, -1), 1), ("TOPPADDING", (0, 0), (-1, -1), 1),
+                                       ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
+            story += [frame, Spacer(1, 6)]
         else:
             story.append(para(block[1], kind))
 
