@@ -1,0 +1,22 @@
+{
+  "name": "brifing-ai",
+  "version": "1.0.0",
+  "description": "Интервью о том, где уходит время в работе, и личный PDF с первыми задачами для искусственного интеллекта. IQIDO, Кирилл Безиков.",
+  "author": {
+    "name": "Kirill Bezikov"
+  },
+  "homepage": "https://github.com/neuroboostpr-pixel/brifing-ai",
+  "repository": "https://github.com/neuroboostpr-pixel/brifing-ai",
+  "skills": "./skills",
+  "interface": {
+    "displayName": "Брифинг по ИИ",
+    "shortDescription": "Брифинг по ИИ",
+    "longDescription": "Интервью о том, где уходит время в работе, и личный PDF с первыми задачами для искусственного интеллекта. IQIDO, Кирилл Безиков.",
+    "developerName": "Kirill Bezikov · IQIDO",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Начать брифинг по ИИ"
+    ]
+  }
+}

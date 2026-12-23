@@ -1,0 +1,13 @@
+{
+  "name": "iqido",
+  "owner": {
+    "name": "Kirill Bezikov"
+  },
+  "plugins": [
+    {
+      "name": "brifing-ai",
+      "source": "./plugins/brifing-ai",
+      "description": "Интервью о том, где уходит время в работе, и личный PDF с первыми задачами для искусственного интеллекта. IQIDO, Кирилл Безиков."
+    }
+  ]
+}

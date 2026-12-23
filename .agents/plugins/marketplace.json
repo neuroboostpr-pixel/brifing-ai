@@ -1,0 +1,20 @@
+{
+  "name": "iqido",
+  "interface": {
+    "displayName": "IQIDO"
+  },
+  "plugins": [
+    {
+      "name": "brifing-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/brifing-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
